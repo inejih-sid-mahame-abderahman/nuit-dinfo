@@ -1,0 +1,412 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Daleel AI — Services publics simplifiés</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#10243A;--green:#087F5B;--mint:#36D6A0;--bg:#F8FAFC;--white:#fff;--text:#172B3A;--muted:#64748B;--border:#E2E8F0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+    button,textarea,select{font-family:"Inter",sans-serif}
+    button{cursor:pointer}
+    button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #36D6A0;outline-offset:3px}
+    .app{display:flex;min-height:100vh;min-height:100dvh}
+    .sidebar{width:254px;flex:none;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:31px 17px 20px;position:sticky;top:0;height:100vh;height:100dvh}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 9px}
+    .logo{width:38px;height:38px;flex:none;display:grid;place-items:center;background:var(--navy);border-radius:12px;color:#fff}
+    .logo svg{width:23px;height:23px}
+    .brand-name{font-weight:800;letter-spacing:-.045em;font-size:19px;line-height:1.15;color:var(--navy)}
+    .brand-sub{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap}
+    .new-btn{width:100%;margin-top:35px;background:var(--green);border:1px solid var(--green);color:#fff;border-radius:10px;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:10px;text-align:left;font-size:12px;font-weight:700;box-shadow:0 4px 9px #087f5b16}
+    .new-btn:hover,.send:hover{background:#066e4f}
+    .new-btn svg,.nav-item svg,.footer-side svg,.top-status svg,.icon-btn svg,.send svg,.suggestion svg,.action svg,.mobile-menu svg{width:17px;height:17px;flex:none}
+    .sidebar-label{font-size:10px;text-transform:uppercase;letter-spacing:.11em;color:#94A3B8;font-weight:700;margin:36px 12px 12px}
+    .nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;background:transparent;border-radius:9px;text-align:left;color:#526579;font-size:12px;font-weight:500;min-height:40px}
+    .nav-item:hover,.nav-item.active{background:#EDF8F3;color:var(--green)}
+    .nav-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .sidebar-divider{height:1px;background:var(--border);margin:21px 11px 0}
+    .sidebar-bottom{margin-top:auto}
+    .light-mode{display:flex;align-items:center;gap:9px;color:#64748B;font-size:11px;padding:12px 11px}
+    .light-mode svg{width:15px;height:15px;color:var(--green)}
+    .side-language{border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;gap:9px;padding:0 11px;height:41px;color:var(--muted)}
+    .side-language svg{width:15px;height:15px}
+    select{background:transparent;border:0;color:var(--text);font-size:12px;font-weight:600;min-width:0;cursor:pointer}
+    .side-language select{flex:1}
+    .workspace{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+    .topbar{height:76px;flex:none;border-bottom:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 39px}
+    .top-identity{display:flex;align-items:center;gap:12px}
+    .top-name{font-weight:700;color:var(--navy);font-size:14px;letter-spacing:-.02em}
+    .status-line{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;margin-top:5px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#1DBA7D}
+    .top-actions{display:flex;align-items:center;gap:18px}
+    .bandwidth-badge{border:1px solid #D5EFE3;background:#F3FBF7;border-radius:6px;color:#34735B;font-size:10px;font-weight:600;padding:7px 10px}
+    .top-language{font-size:11px;color:var(--muted)}
+    .mobile-menu,.mobile-brand{display:none}
+    .content{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:842px;padding:0 40px;margin:0 auto}
+    .welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 0 24px;min-height:480px}
+    .hero-mark{width:82px;height:82px;border-radius:26px;background:#E8F8F0;display:grid;place-items:center;margin-bottom:28px}
+    .hero-mark svg{width:47px;height:47px}
+    h1{font-size:clamp(28px,3vw,39px);letter-spacing:-.055em;line-height:1.2;color:var(--navy);margin:0;font-weight:750}
+    .intro{max-width:505px;color:var(--muted);font-size:14px;line-height:1.75;margin:16px auto 0}
+    .suggestions{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;width:100%;margin-top:49px;text-align:left}
+    .suggestion{background:#fff;border:1px solid var(--border);border-radius:12px;min-height:132px;padding:17px 16px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;transition:border-color .15s,transform .15s,box-shadow .15s}
+    .suggestion:hover{border-color:#8AD9B6;transform:translateY(-2px);box-shadow:0 7px 18px #10243a0b}
+    .suggestion svg{color:var(--green);width:18px;height:18px;margin-bottom:17px}
+    .suggestion strong{font-size:11px;color:var(--navy);font-weight:700;margin-bottom:6px}
+    .suggestion span{font-size:10px;color:var(--muted);line-height:1.5}
+    .conversation{display:none;flex:1;padding:35px 0 26px;overflow-y:auto}
+    .conversation.visible{display:block}
+    .message{margin-bottom:27px}
+    .message-label{display:flex;align-items:center;gap:9px;font-weight:700;font-size:12px;color:var(--navy);margin-bottom:12px}
+    .avatar{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#E9F6EF;color:var(--green)}
+    .avatar svg{width:17px;height:17px}
+    .user-avatar{background:#E9EDF2;color:#4A6177}
+    .user-text{font-size:14px;line-height:1.7;margin:0 0 0 35px}
+    .answer{margin-left:35px;color:#34485A;font-size:13px;line-height:1.85;max-width:680px;white-space:pre-wrap;word-wrap:break-word}
+    .answer p{margin:0 0 14px}
+    .answer ol{padding-left:20px;margin:0 0 14px}
+    .answer li{padding-left:5px;margin:6px 0}
+    .answer-tools{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:14px 0 0 35px}
+    .action{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#718295;font-size:11px;padding:4px 0}
+    .action:hover{color:var(--green)}
+    .action svg{width:14px;height:14px}
+    .composer-area{flex:none;padding:16px 0 13px;background:var(--bg)}
+    .composer{background:white;border:1px solid #CAD7DF;border-radius:15px;box-shadow:0 5px 22px #10243a0a;display:flex;align-items:flex-end;gap:12px;padding:9px 9px 9px 17px}
+    .composer:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #36d6a029}
+    textarea{width:100%;resize:none;border:0;outline:0;min-height:37px;max-height:150px;padding:10px 0 7px;background:transparent;color:var(--text);font-size:12px;line-height:1.5}
+    textarea::placeholder{color:#92A0AD}
+    .send{border:0;border-radius:10px;background:var(--green);color:white;width:38px;height:38px;display:grid;place-items:center;flex:none}
+    .send:disabled{opacity:.5;cursor:not-allowed}
+    .send svg{width:19px;height:19px}
+    .helper{font-size:10px;color:#8593A1;text-align:center;margin:12px 0 0}
+    .page-footer{text-align:center;color:#A0ACB7;font-size:10px;padding:7px 20px 18px}
+    .notice{color:var(--green);font-size:11px;min-height:16px;margin-top:5px;text-align:center}
+    .typing{display:inline-flex;gap:4px;padding:8px 0}
+    .typing span{width:6px;height:6px;border-radius:50%;background:#94A3B8;animation:bounce 1.2s infinite}
+    .typing span:nth-child(2){animation-delay:.15s}
+    .typing span:nth-child(3){animation-delay:.3s}
+    @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+    [dir="rtl"] body,[dir="rtl"] button,[dir="rtl"] textarea,[dir="rtl"] select{font-family:"IBM Plex Sans Arabic",sans-serif}
+    [dir="rtl"] .sidebar{border-right:0;border-left:1px solid var(--border)}
+    [dir="rtl"] .new-btn,[dir="rtl"] .nav-item,[dir="rtl"] .suggestion{text-align:right}
+    [dir="rtl"] .user-text,[dir="rtl"] .answer,[dir="rtl"] .answer-tools{margin-left:0;margin-right:35px}
+    [dir="rtl"] .answer ol{padding-left:0;padding-right:20px}
+    [dir="rtl"] .answer li{padding-left:0;padding-right:5px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:800px){
+      .sidebar{display:none;position:fixed;z-index:20;top:61px;left:0;width:min(290px,85vw);height:calc(100dvh - 61px);box-shadow:14px 12px 35px #10243a20;padding-top:22px}
+      .sidebar.open{display:flex}
+      [dir="rtl"] .sidebar{left:auto;right:0;box-shadow:-14px 12px 35px #10243a20}
+      .topbar{height:61px;padding:0 20px}
+      .top-identity,.top-actions{display:none}
+      .mobile-brand{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:15px;font-weight:800;letter-spacing:-.035em}
+      .mobile-brand .logo{width:31px;height:31px;border-radius:9px}
+      .mobile-brand .logo svg{width:19px;height:19px}
+      .mobile-menu{display:grid;place-items:center;width:36px;height:36px;background:#fff;border:1px solid var(--border);border-radius:8px;color:var(--navy)}
+      .content{padding:0 22px}
+      .welcome{min-height:0;padding:50px 0 35px;justify-content:center}
+      .hero-mark{width:70px;height:70px;border-radius:22px;margin-bottom:23px}
+      .hero-mark svg{width:40px;height:40px}
+      .suggestions{margin-top:35px}
+    }
+    @media(max-width:600px){
+      .content{padding:0 20px}
+      .welcome{justify-content:flex-start;padding-top:61px}
+      h1{font-size:29px;max-width:340px}
+      .intro{font-size:12px;line-height:1.7;margin-top:13px;max-width:335px}
+      .suggestions{grid-template-columns:1fr;gap:9px;margin-top:34px}
+      .suggestion{min-height:67px;padding:12px 14px;display:grid;grid-template-columns:22px 1fr;column-gap:11px;align-content:center}
+      .suggestion svg{grid-row:1/3;margin:2px 0 0;width:18px;height:18px}
+      .suggestion strong{margin:0 0 3px;font-size:11px}
+      .suggestion span{font-size:10px}
+      .composer-area{padding-top:12px}
+      .composer{padding:8px 8px 8px 13px}
+      textarea{font-size:13px}
+      .send{width:42px;height:42px}
+      .helper{font-size:9px;line-height:1.5;margin-top:10px}
+      .page-footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+      .conversation{padding-top:25px}
+      .answer{font-size:12px;line-height:1.8}
+    }
+    @media(max-height:720px) and (max-width:600px){.welcome{padding-top:25px}.hero-mark{margin-bottom:15px}.suggestions{margin-top:22px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation principale">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 16 16 29 5 16 16 3Z" stroke="#36D6A0" stroke-width="2"/><path d="m20.8 11.2-3.1 6.5-6.5 3.1 3.1-6.5 6.5-3.1Z" fill="white"/><circle cx="16" cy="16" r="1.5" fill="#087F5B"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Daleel AI</div>
+          <div class="brand-sub" data-i18n="brandSub">Services publics simplifiés</div>
+        </div>
+      </div>
+      <button id="new-conversation" class="new-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="new">Nouvelle conversation</span>
+      </button>
+      <nav aria-label="Navigation">
+        <div class="sidebar-label" data-i18n="recent">Conversations récentes</div>
+        <button class="nav-item history" type="button" data-question="id">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5h14v14H5zM8 9h8M8 13h5"/></svg>
+          <span data-i18n="historyId">Carte d’identité</span>
+        </button>
+        <button class="nav-item history" type="button" data-question="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5h14v14H5zM8 9h8M8 13h5"/></svg>
+          <span data-i18n="historyAdmin">Démarches administratives</span>
+        </button>
+        <button class="nav-item history" type="button" data-question="online">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5h14v14H5zM8 9h8M8 13h5"/></svg>
+          <span data-i18n="historyOnline">Services en ligne</span>
+        </button>
+        <div class="sidebar-divider"></div>
+        <button id="services-link" class="nav-item" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10h18M5 10v10m5-10v10m4-10v10m5-10v10M2 20h20M12 3 2 8h20L12 3Z"/></svg>
+          <span data-i18n="publicServices">Services publics</span>
+        </button>
+        <button id="about-link" class="nav-item" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+          <span data-i18n="about">À propos</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="light-mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8 15a5 5 0 0 1 8 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
+          <span data-i18n="lightMode">Mode léger activé</span>
+        </div>
+        <div class="side-language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+          <label for="language" class="sr-only" data-i18n="languageLabel">Langue</label>
+          <select id="language"><option value="fr">Français</option><option value="ar">العربية</option></select>
+        </div>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <div class="top-identity">
+          <div>
+            <div class="top-name">Daleel AI</div>
+            <div class="status-line"><span class="dot"></span><span data-i18n="assistant">Assistant intelligent</span></div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="bandwidth-badge" data-i18n="optimized">Optimisé pour les connexions lentes</span>
+          <span class="top-language" data-i18n="topLanguage">Français · العربية</span>
+        </div>
+        <div class="mobile-brand">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 16 16 29 5 16 16 3Z" stroke="#36D6A0" stroke-width="2"/><path d="m20.8 11.2-3.1 6.5-6.5 3.1 3.1-6.5 6.5-3.1Z" fill="white"/><circle cx="16" cy="16" r="1.5" fill="#087F5B"/></svg>
+          </div>
+          Daleel AI
+        </div>
+        <button id="menu-toggle" class="mobile-menu" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </header>
+      <div class="content">
+        <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+          <div class="hero-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 4 43 24 24 44 5 24 24 4Z" stroke="#087F5B" stroke-width="2"/><path d="m31 17-5 10-10 5 5-10 10-5Z" fill="#087F5B"/><circle cx="24" cy="24" r="2" fill="#E8F8F0"/></svg>
+          </div>
+          <h1 id="welcome-title" data-i18n="headline">Les services publics, plus simples.</h1>
+          <p class="intro" data-i18n="intro">Posez votre question. Je vous aide à comprendre vos démarches et à trouver le bon service en ligne.</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-question="id">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c1-2 5-2 6 0m3-6h5m-5 4h4"/></svg>
+              <strong data-i18n="cardIdTitle">Documents administratifs</strong><span data-i18n="cardIdText">Comment obtenir une pièce d’identité ?</span>
+            </button>
+            <button class="suggestion" type="button" data-question="online">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 5h5m-5 3h8"/></svg>
+              <strong data-i18n="cardOnlineTitle">Services en ligne</strong><span data-i18n="cardOnlineText">Où effectuer mes démarches administratives ?</span>
+            </button>
+            <button class="suggestion" type="button" data-question="prepare">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h8l4 4v14H5V3h2Zm8 0v5h5M8 12h8m-8 4h6"/></svg>
+              <strong data-i18n="cardHelpTitle">Aide aux démarches</strong><span data-i18n="cardHelpText">Quels documents dois-je préparer ?</span>
+            </button>
+          </div>
+        </section>
+        <section id="conversation" class="conversation" aria-label="Conversation" aria-live="polite"></section>
+        <div class="composer-area">
+          <form id="chat-form" class="composer">
+            <label for="message-input" class="sr-only" data-i18n="messageLabel">Votre question</label>
+            <textarea id="message-input" rows="1" maxlength="1200" placeholder="Décrivez votre démarche ou posez votre question…" required></textarea>
+            <button class="send" type="submit" aria-label="Envoyer le message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+            </button>
+          </form>
+          <p class="helper" data-i18n="helper">Réponses assistées par IA. Vérifiez toujours les informations officielles.</p>
+          <div id="notice" class="notice" role="status"></div>
+        </div>
+      </div>
+      <footer class="page-footer" data-i18n="footer">Un accès plus simple aux services publics numériques.</footer>
+    </main>
+  </div>
+
+  <script>
+  (function(){
+    'use strict';
+    const csrftoken = (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '';
+
+    const strings = {
+      fr: {brandSub:"Services publics simplifiés",new:"Nouvelle conversation",recent:"Conversations récentes",historyId:"Carte d’identité",historyAdmin:"Démarches administratives",historyOnline:"Services en ligne",publicServices:"Services publics",about:"À propos",lightMode:"Mode léger activé",languageLabel:"Langue",assistant:"Assistant intelligent",optimized:"Optimisé pour les connexions lentes",topLanguage:"Français · العربية",headline:"Les services publics, plus simples.",intro:"Posez votre question. Je vous aide à comprendre vos démarches et à trouver le bon service en ligne.",cardIdTitle:"Documents administratifs",cardIdText:"Comment obtenir une pièce d’identité ?",cardOnlineTitle:"Services en ligne",cardOnlineText:"Où effectuer mes démarches administratives ?",cardHelpTitle:"Aide aux démarches",cardHelpText:"Quels documents dois-je préparer ?",messageLabel:"Votre question",placeholder:"Décrivez votre démarche ou posez votre question…",helper:"Réponses assistées par IA. Vérifiez toujours les informations officielles.",footer:"Un accès plus simple aux services publics numériques.",you:"Vous",source:"Sources officielles",sourcePlaceholder:"Vérifiez toujours sur le portail officiel.",copy:"Copier la réponse",copied:"Réponse copiée",useful:"Utile",thanks:"Merci pour votre retour",error:"Une erreur est survenue. Réessayez.",questions:{id:"Comment obtenir une carte d’identité en Mauritanie ?",admin:"Où effectuer mes démarches administratives ?",online:"Où effectuer mes démarches administratives ?",prepare:"Quels documents dois-je préparer ?"}},
+      ar: {brandSub:"الخدمات العمومية ببساطة",new:"محادثة جديدة",recent:"محادثات مقترحة",historyId:"بطاقة الهوية",historyAdmin:"الإجراءات الإدارية",historyOnline:"الخدمات عبر الإنترنت",publicServices:"الخدمات العمومية",about:"حول المساعد",lightMode:"الوضع الخفيف مفعّل",languageLabel:"اللغة",assistant:"مساعد ذكي",optimized:"ملائم للاتصالات البطيئة",topLanguage:"العربية · Français",headline:"الخدمات العمومية، بكل بساطة.",intro:"اطرح سؤالك. أساعدك في فهم إجراءاتك والعثور على الخدمة المناسبة عبر الإنترنت.",cardIdTitle:"الوثائق الإدارية",cardIdText:"كيف أحصل على وثيقة هوية؟",cardOnlineTitle:"الخدمات عبر الإنترنت",cardOnlineText:"أين يمكنني إنجاز إجراءاتي الإدارية؟",cardHelpTitle:"المساعدة في الإجراءات",cardHelpText:"ما الوثائق التي يجب تحضيرها؟",messageLabel:"سؤالك",placeholder:"صف الإجراء أو اطرح سؤالك…",helper:"إجابات بمساعدة الذكاء الاصطناعي. تحقّق دائماً من المعلومات الرسمية.",footer:"وصول أسهل إلى الخدمات العمومية الرقمية.",you:"أنت",source:"مصادر رسمية",sourcePlaceholder:"تحقّق دائماً من البوابة الرسمية.",copy:"نسخ الإجابة",copied:"تم نسخ الإجابة",useful:"مفيد",thanks:"شكراً لملاحظتك",error:"حدث خطأ. حاول مرة أخرى.",questions:{id:"كيف أحصل على بطاقة هوية في موريتانيا؟",admin:"أين يمكنني إنجاز إجراءاتي الإدارية؟",online:"أين يمكنني إنجاز إجراءاتي الإدارية؟",prepare:"ما الوثائق التي يجب تحضيرها؟"}}
+    };
+
+    let lang = 'fr';
+    let busy = false;
+    const $ = id => document.getElementById(id);
+    const conversation = $('conversation');
+    const welcome = $('welcome');
+    const input = $('message-input');
+    const form = $('chat-form');
+    const sendBtn = form.querySelector('.send');
+
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function notify(t){const n=$('notice');n.textContent=t;clearTimeout(n._t);n._t=setTimeout(()=>{n.textContent='';},2800);}
+    function closeMenu(){const sb=$('sidebar');sb.classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');}
+
+    function setLang(value){
+      if(!strings[value]) value='fr';
+      lang = value;
+      document.documentElement.lang = value;
+      document.documentElement.dir = value === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.dataset.i18n;
+        if(strings[lang][key]) el.textContent = strings[lang][key];
+      });
+      input.placeholder = strings[lang].placeholder;
+      closeMenu();
+    }
+
+    function appendUser(text){
+      const div = document.createElement('div');
+      div.className = 'message';
+      div.innerHTML = `<div class="message-label"><span class="avatar user-avatar" aria-hidden="true">●</span>${escapeHtml(strings[lang].you)}</div><p class="user-text">${escapeHtml(text)}</p>`;
+      conversation.appendChild(div);
+    }
+
+    function appendAssistantTyping(){
+      const div = document.createElement('div');
+      div.className = 'message';
+      div.id = 'typing-msg';
+      div.innerHTML = `<div class="message-label"><span class="avatar" aria-hidden="true">✧</span>Daleel AI</div><div class="typing"><span></span><span></span><span></span></div>`;
+      conversation.appendChild(div);
+      conversation.scrollTop = conversation.scrollHeight;
+      return div;
+    }
+
+    function replaceTypingWithAnswer(typingEl, text){
+      const div = document.createElement('div');
+      div.className = 'message';
+      const safe = escapeHtml(text);
+      div.innerHTML = `<div class="message-label"><span class="avatar" aria-hidden="true">✧</span>Daleel AI</div><div class="answer">${safe}</div><div class="answer-tools"><button type="button" class="action copy-btn" aria-label="${escapeHtml(strings[lang].copy)}">▢ ${escapeHtml(strings[lang].copy)}</button></div>`;
+      typingEl.replaceWith(div);
+      const copyBtn = div.querySelector('.copy-btn');
+      copyBtn.onclick = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); notify(strings[lang].copied); } catch(e){}
+        ta.remove();
+      };
+      conversation.scrollTop = conversation.scrollHeight;
+    }
+
+    function showConversation(){
+      welcome.style.display = 'none';
+      conversation.classList.add('visible');
+    }
+
+    async function sendMessage(text){
+      if(busy) return;
+      const cleaned = (text || '').trim();
+      if(!cleaned) return;
+      busy = true;
+      sendBtn.disabled = true;
+      showConversation();
+      appendUser(cleaned);
+      const typingEl = appendAssistantTyping();
+
+      try {
+        const res = await fetch('/api/chat/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrftoken
+          },
+          body: JSON.stringify({ message: cleaned, lang })
+        });
+        const data = await res.json();
+        const answer = (data && data.answer) || strings[lang].error;
+        replaceTypingWithAnswer(typingEl, answer);
+      } catch (err) {
+        replaceTypingWithAnswer(typingEl, strings[lang].error);
+      } finally {
+        busy = false;
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    function reset(){
+      conversation.innerHTML = '';
+      conversation.classList.remove('visible');
+      welcome.style.display = '';
+      input.value = '';
+      input.style.height = '';
+      closeMenu();
+      fetch('/api/reset/', { method: 'POST', headers: { 'X-CSRFToken': csrftoken } }).catch(()=>{});
+    }
+
+    // Wire events
+    document.querySelectorAll('[data-question]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const key = b.dataset.question;
+        const q = strings[lang].questions[key] || key;
+        sendMessage(q);
+      });
+    });
+
+    $('new-conversation').onclick = reset;
+    $('about-link').onclick = ()=> sendMessage(lang==='ar' ? "حول المساعد" : "À propos de Daleel AI");
+    $('services-link').onclick = ()=> sendMessage(lang==='ar' ? "ما هي الخدمات العمومية المتاحة؟" : "Quels services publics sont disponibles ?");
+    $('menu-toggle').onclick = ()=>{
+      const open = $('sidebar').classList.toggle('open');
+      $('menu-toggle').setAttribute('aria-expanded', String(open));
+    };
+    $('language').onchange = e => setLang(e.target.value);
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const text = input.value;
+      input.value = '';
+      input.style.height = '';
+      sendMessage(text);
+    });
+    input.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' && !e.shiftKey){
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    input.addEventListener('input', e=>{
+      e.target.style.height = 'auto';
+      e.target.style.height = Math.min(e.target.scrollHeight, 150) + 'px';
+    });
+
+    // Init
+    setLang('fr');
+  })();
+  </script>
+</body>
+</html>
